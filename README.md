@@ -1,5 +1,10 @@
 # Touchline Studio
 
+![Remotion](https://img.shields.io/badge/Remotion-4.0.547-0B84F3)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=111827)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)
+![Status](https://img.shields.io/badge/status-local_prototype-64748B)
+
 Touchline Studio is a local football-video drafting and rendering prototype. It turns user-entered facts and scenes into short vertical motion-graphics videos, with a local project/job store and a simulated publishing workflow. Its bundled example uses fictional data; it is not a live football-data or publishing service.
 
 ## Features
@@ -20,6 +25,16 @@ Touchline Studio is a local football-video drafting and rendering prototype. It 
 | Optional narration | Windows PowerShell speech |
 
 `src/model.ts` defines and validates project data and generated scenes. `src/Video.tsx` renders those scenes. `server/index.ts` provides the local API, upload handling, render jobs, and dry-run scheduling; `server/store.ts` persists projects and jobs in SQLite.
+
+```mermaid
+flowchart LR
+    User[User facts and scene choices] --> Model[Validated project model]
+    Model --> Scenes[React and Remotion scenes]
+    Scenes --> Render[Local H.264 render and preview]
+    Model --> Store[(Local SQLite projects and jobs)]
+    Render --> Review[Human review]
+    Review --> DryRun[Simulated export and scheduling]
+```
 
 ## Prerequisites and setup
 
