@@ -1,54 +1,48 @@
-# Remotion video
+# Touchline Studio
 
-<p align="center">
-  <a href="https://github.com/remotion-dev/logo">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-dark.apng">
-      <img alt="Animated Remotion Logo" src="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-light.gif">
-    </picture>
-  </a>
-</p>
+Touchline Studio is a local football-video drafting and rendering prototype. It turns user-entered facts and scenes into short vertical motion-graphics videos, with a local project/job store and a simulated publishing workflow. Its bundled example uses fictional data; it is not a live football-data or publishing service.
 
-Welcome to your Remotion project!
+## Features
 
-## Commands
+- Draft projects from structured facts and generate scenes for stats, comparisons, rankings, quizzes, timelines, and charts.
+- Edit project content and source references, add audio, and optionally generate Windows speech for scenes.
+- Render vertical H.264 video and a preview still with Remotion.
+- Track render, approval, and scheduling jobs in a local SQLite database.
+- Export a publishing package while keeping all publishing receipts in dry-run mode.
 
-**Install Dependencies**
+## Technology and architecture
 
-```console
-npm i --loglevel=error
-```
+| Layer | Technologies |
+|---|---|
+| Interface and video scenes | React, TypeScript, Vite, Remotion |
+| Local API | Node.js, Express, Multer |
+| Project and job storage | Node's built-in SQLite support |
+| Optional narration | Windows PowerShell speech |
 
-**Start Preview**
+`src/model.ts` defines and validates project data and generated scenes. `src/Video.tsx` renders those scenes. `server/index.ts` provides the local API, upload handling, render jobs, and dry-run scheduling; `server/store.ts` persists projects and jobs in SQLite.
 
-```console
+## Prerequisites and setup
+
+Use a Node.js release supported by `package.json` (`20.19.x`, `22.13.x`, or `24+`). From the project directory:
+
+```powershell
+npm ci
 npm run dev
 ```
 
-**Render video**
+The local studio listens on `127.0.0.1:4310` by default. `PORT` changes the port; `FOOTBALL_DATA_DIR` changes the local database directory. The server creates its database and media subdirectory there. Keep the service on loopback; it is not designed as an internet-facing server.
 
-```console
-npx remotion render
+Other useful commands:
+
+```powershell
+npm run studio
+npm run build
+npm run check
+npm run start
 ```
 
-**Upgrade Remotion**
+`npm run dev` starts the local API and Vite interface together. `npm run start` serves the production build and still binds locally. Narration uses Windows speech when available; uploaded audio is also supported.
 
-```console
-npx remotion upgrade
-```
+## Current status and limitations
 
-## Docs
-
-Get started with Remotion by reading the [fundamentals page](https://www.remotion.dev/docs/the-fundamentals).
-
-## Help
-
-We provide help on our [Discord server](https://discord.gg/6VzzNDwUwV).
-
-## Issues
-
-Found an issue with Remotion? [File an issue here](https://github.com/remotion-dev/remotion/issues/new).
-
-## License
-
-Note that for some entities a company license is needed. [Read the terms here](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md).
+This is an early local prototype. Project sources, user uploads, generated videos, and the SQLite database are local application data and should not be committed. Source URLs and the `verified` flag are supplied by the user; the application does not independently fact-check claims. Publishing and scheduling are simulations only: no social account is contacted and no video is posted. There is no project-level open-source license; third-party dependencies retain their own terms.
